@@ -112,29 +112,24 @@ Open vscode and press `ctrl+shift+x` and search for `python` and install the fir
 # Setting up project
 
 _This assumes that you have already cloned the repo._
-To set the project up you will need to download some python packages and setup your openAI api.
+To set the project up you will need to do three things:
+- Setup poetry
+- Setup pre-commits
+- Get api keys
 
-## poetry setup
+## Setting up poetry and pre-commits
 
-This project uses poetry to help manage the project. Just make sure you are in the project directory then run this command:
-
+It can all be done with this:
 ```
 poetry install
+pre-commit install
 ```
 
 
-## Setup openAI
-For this project to work you need to have an openAI key.
+## Setup API keys
+For this project you are going to need to havea few api keys.
+These should all by put in the .env file in the root directory.
+API keys needed:
+- `OPENAI_API_KEY`
+- `VOYAGE_API_KEY`
 
-### Getting your key
-
-Instructions can be found here about how to get an api key: https://www.howtogeek.com/885918/how-to-get-an-openai-api-key/
-
-Simply put create an openAI account go to your account and create a new key
-
-### Putting your key in the project
-
-Now that you have your key you will need to create a file called .env in the root directoy of the project.
-It needs only one with your api key in it. This means the file would look something like this
-
-> OPENAI_API_KEY=sk-xWHey2gE3BLskFJzx33cDzRbdR66hDxAhum5voMmETL8yZwy

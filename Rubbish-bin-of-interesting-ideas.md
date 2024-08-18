@@ -1,0 +1,8 @@
+To keep the repo clean I have tried to be quite onto it in delete unused modules. However this does mean that in some cases I have deleted good work that might be useful at another point. It is worth checking here to see if your idea has been looked at before as this could give a jumpstart.
+
+Here is a (non-exhaustive) list:
+| deleted item | description |
+|--------------|-------------|
+| [ReferenceChecking](https://github.com/1jamesthompson1/TAIC-report-summary/blob/bdd9445670c3a1ec659cad02b4eb91e200ff10cb/engine/Extract_Analyze/ReferenceChecking.py) | This is a module that checks where the references made within a text are true and reasonable. It was removed when the output of the model no longer had references in it because `Summary` was deleted. |
+| [ThemeGeneration](https://github.com/1jamesthompson1/TAIC-report-summary/blob/bdd9445670c3a1ec659cad02b4eb91e200ff10cb/engine/Extract_Analyze/ThemeGenerator.py) | This module reads all of the reports and generates some safety themes. This method was deprecated in replace of [topic modelling](https://github.com/1jamesthompson1/TAIC-report-summary/issues/144) |
+| [Summarizer](https://github.com/1jamesthompson1/TAIC-report-summary/blob/bdd9445670c3a1ec659cad02b4eb91e200ff10cb/engine/Extract_Analyze/Summarizer.py) | Summarizer main task was to go through all of the reports and assign a weight to how much each safety theme related to the report. As safety themes are no longer generated the same this module was removed.

@@ -1,63 +1,68 @@
-:information_source: Rather than explaining the depths of how each module works I have given just a broad outline. More information can be found out by
-1. reading the source code
-2. reading the final report for the Proof of Concept, [found here](https://github.com/1jamesthompson1/TAIC-report-summary/blob/3316e1f6d33a4af41abc5aff882f3793d6b47ae4/Project%20documents/Uni%20documents/Final%20Report/21011195_159333_Final_Report.pdf)
-
-
+:information_source: Rather than explaining the depths of how each module works I have given just a broad outline. I can answer questions you have.
 ***
-
-
-# Tools
-
-The engine is exclusively made using python. With the LLM of choice being gpt 3.5 and gpt 4.0 from openAI.
-The webapp is slightly different and uses python's flask along with JS to make it work smoothly.
 
 # Architecture
 
-The project is seperated into the viewer and the engine. The viewer is used to interact with the output from the engine and perform some second order analysis/summarising.
+The project is separated into the viewer and the engine. The viewer usses both some of the source code from the engine but mainly interacts through the engine output.
 
 To understand the complete structure of the project you can see this diagram below
 
-~~~mermaid
+```mermaid
 graph LR
-subgraph Python
-	subgraph Engine
-		A[Gather and Wrangle]
-		B[Extract and Analyze]
-		F[Verify]
-	end
-
-	subgraph openAI API
-		D[ChatCompletion]
-	end
-
-	subgraph Viewer
-		E[Flask web app]
-	end
+subgraph Engine
+	A[gather]
+	B[extract]
+	C[analyze]
 end
 
-subgraph Output Folder
-	H[Reports]
-	I[Themes and Weightings for each report and global]
+subgraph external AI APIs
+	D[chat]
+	E[embedding]
 end
 
-
-
-G[Validation set]
-
-subgraph R/Rmd
-	C[Report Making]
+subgraph Viewer
+	F[Flask web app]
 end
 
+subgraph Internet
+	G[Agencies websites]
+	H[Misc Datasets]
+end
 
-B -->|prompts and report text| D -->|responses| B
-A -->|Report PDFs and Text extraction| H
-B -->|Weightings and theme summaries| I
-H --> B
-I --> F
-H --> E
-I --> E
-I --> C
-G --> |validation| F
-F -->|prompt| D -->|responses| F
-~~~
-*Note that this is not a dependency graph, it is just trying to explain the strucutre of the project and flow of the program*
+subgraph Private cloud data storage
+	I[Reports]
+	J[Extracted datasets]
+	L[Metadata]
+	K[Vector database]
+end
+
+%% gather
+I -->|Already scrapped reports| A
+G -->|Accident Report PDFs| A
+H -->|Misc datasets| A
+A -->|Accident Report Text| I
+A -->|Misc datasets| L
+
+%% extract
+I -->|Accident Report Text| B
+B -->|Safety issues| J
+B -->|Recommendations| J
+B -->|Report sections| J
+B <--> D
+
+%% analyze
+J -->|Safety issues and recommendations| C
+C -->|Embedded datasets| K
+C -->|Metadata| L
+C <--> D
+C <--> E
+
+%%Viewer
+F <-->|Generate response to queries| D
+F <-->|Embed query to do vector search| E
+K --> F
+
+```
+*Note that this is not a dependency graph, it is just trying to explain the structure of the project and flow of the program*
+
+In short it uses large language models to read accident investigation reports and then extract and infer certain features in a report. For example safety issues, recommendations. These extracted/inferred features are then embedded and used by the viewer in a RAG like architecture.
